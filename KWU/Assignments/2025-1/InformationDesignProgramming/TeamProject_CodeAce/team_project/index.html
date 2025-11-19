@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API 데이터 뷰어</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>📊 API 데이터 뷰어</h1>
+        <p class="subtitle">감정 분석 및 토픽 모델링 데이터 탐색</p>
+      </header>
+
+      <main class="container">
+        <!-- 날짜 선택 섹션 -->
+        <section class="date-selector">
+          <div class="input-group">
+            <label for="start-date">시작 날짜:</label>
+            <input type="date" id="start-date" value="2024-07-25">
+          </div>
+          <div class="input-group">
+            <label for="end-date">종료 날짜:</label>
+            <input type="date" id="end-date" value="2024-07-30">
+          </div>
+        </section>
+
+        <!-- API 엔드포인트 선택 -->
+        <section class="api-buttons">
+          <h2>API 선택</h2>
+          
+          <div class="button-group">
+            <h3>감정 분석 (Emotion)</h3>
+            <button class="api-btn" data-api="emotion-count">
+              😊 감정 건수
+            </button>
+            <button class="api-btn" data-api="emotion-ratio">
+              📈 감정 비율
+            </button>
+            <button class="api-btn" data-api="emotion-smoothing">
+              📉 감정 스무딩
+            </button>
+          </div>
+
+          <div class="button-group">
+            <h3>토픽 분석 (Topic)</h3>
+            <button class="api-btn" data-api="topic-count">
+              📝 토픽 건수
+            </button>
+            <button class="api-btn" data-api="topic-ratio">
+              📊 토픽 비율
+            </button>
+            <button class="api-btn" data-api="topic-smoothing">
+              📉 토픽 스무딩
+            </button>
+            <button class="api-btn" data-api="topic-result">
+              📋 토픽 결과
+            </button>
+          </div>
+
+          <div class="button-group">
+            <h3>기타</h3>
+            <button class="api-btn" data-api="correlation">
+              🔗 상관관계
+            </button>
+          </div>
+
+          <div class="button-group">
+            <h3>뉴스 기사</h3>
+            <div class="input-group inline">
+              <input type="text" id="keyword" placeholder="검색 키워드 (예: 티몬)">
+              <input type="number" id="limit" placeholder="개수" value="10" min="1" max="100">
+              <button class="api-btn" data-api="articles">
+                📰 기사 검색
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 로딩 표시 -->
+        <div id="loading" class="loading" style="display: none;">
+          <div class="spinner"></div>
+          <p>데이터를 불러오는 중...</p>
+        </div>
+
+        <!-- 결과 표시 -->
+        <section class="results">
+          <div class="results-header">
+            <h2 id="results-title">결과</h2>
+            <button id="copy-btn" class="copy-btn" style="display: none;">📋 복사</button>
+          </div>
+          <pre id="results-content" class="results-content">
+API를 선택하면 결과가 여기에 표시됩니다.
+          </pre>
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2025 정보디자인프로그래밍 팀 프로젝트</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
